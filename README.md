@@ -25,7 +25,7 @@ This project is a **personal portfolio website** that allows users to manage and
 | Backend (Login & Portfolio) | .NET                                        |
 | Backend (Dashboard)         | Node.js                                     |
 | Containerization            | Docker & Docker Compose                     |
-| Database                    | [Your DB here, e.g., SQL Server or MongoDB] |
+| Database                    | [SQL Server] |
 
 ## Project Structure
 
@@ -33,8 +33,8 @@ This project is a **personal portfolio website** that allows users to manage and
 root/
 ├─ MyPortfolio/          # .NET backend for login page & portfolio website
 ├─ PortfolioNode/        # Node.js backend for dashboard
-├─ ReactProject1/        # React frontend
-├─ ReactProject2/        # React frontend (if multiple frontends)
+├─ portfolio-frontend/   # React frontend for website
+├─ user-profile-ui/      # React frontend for login and dashboard
 └─ docker-compose.yml    # Docker Compose setup for all services
 ```
 
@@ -61,7 +61,7 @@ Ensure Docker and Docker Compose are installed.
 1. Navigate to the root folder:
 
 ```bash
-cd /path/to/root
+cd /path/to/
 ```
 
 2. Build and start all services:
@@ -72,11 +72,10 @@ docker-compose up --build
 
 3. Access the applications:
 
-- **Login Page**: `http://localhost:PORT`
-- **Dashboard**: `http://localhost:PORT`
-- **Portfolio Website**: `http://localhost:PORT`
+- **Login Page**: `http://localhost:3001`
+- **Dashboard**: `http://localhost:3001`
+- **Portfolio Website**: `http://localhost:3000`
 
-_(Replace `PORT` with actual ports defined in your `docker-compose.yml`.)_
 
 ## Future Enhancements
 
