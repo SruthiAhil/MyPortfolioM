@@ -1,0 +1,28 @@
+import * as sql from "mssql";
+import dotenv from "dotenv";
+dotenv.config();
+
+const config: sql.config = {
+  user: process.env.DB_USER!,
+  password: process.env.DB_PASSWORD!,
+  server: process.env.DB_HOST!, // correct property
+  database: process.env.DB_DATABASE!,
+  port: 1433,
+  options: {
+    encrypt: false,
+    trustServerCertificate: true,
+  },
+};
+
+export const poolPromise = new sql.ConnectionPool(config)
+  .connect()
+  .then((pool) => {
+    console.log("Connected to SQL Server");
+    return pool;
+  })
+  .catch((err) => {
+    console.error("Database Connection Failed", err);
+    throw err;
+  });
+
+export { sql };
